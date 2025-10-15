@@ -1,0 +1,13 @@
+import express from 'express';
+import morgan from 'morgan';
+import helmet from 'helmet';
+import dotenv from 'dotenv';
+dotenv.config();
+const app = express();
+app.use(helmet());
+app.use(express.json());
+app.use(morgan('combined'));
+app.get('/health', (req,res)=>res.json({status:'ok', time:new Date().toISOString()}));
+app.get('/_info', (req,res)=>res.json({name:'civic-core', version:'0.1.0'}));
+const port = process.env.PORT || 3020;
+app.listen(port, ()=>console.log(`civic-core listening on :${port}`));
